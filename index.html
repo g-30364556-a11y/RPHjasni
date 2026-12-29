@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem eRPH 2027 — SMK Bandar Saujana Putra</title>
+  <title>Sistem eRPH Automatik 2027 — SMK Bandar Saujana Putra</title>
   <style>
     :root {
-      --primary: #1e293b;
-      --accent: #0f172a;
+      --primary: #0f172a;
+      --brand: #b91c1c;
       --border: #334155;
       --header-bg: #e2e8f0;
-      --light-bg: #f8fafc;
-      --brand: #b91c1c;
+      --card-bg: #ffffff;
+      --bg: #f1f5f9;
+      --green: #16a34a;
+      --blue: #2563eb;
     }
 
     * { box-sizing: border-box; }
@@ -19,16 +21,16 @@
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
       margin: 0;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding-bottom: 70px;
+      background: var(--bg);
+      color: var(--primary);
+      padding-bottom: 76px;
     }
 
-    /* BAR ATAS (TIDAK DICETAK) */
+    /* ===== BAR ATAS (TIDAK DICETAK) ===== */
     .topbar {
-      background: #0f172a;
+      background: var(--primary);
       color: #fff;
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -36,7 +38,7 @@
       gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 100;
     }
 
     .topbar-title {
@@ -44,7 +46,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
     }
 
     .topbar-title img {
@@ -55,30 +57,27 @@
       padding: 2px;
     }
 
-    .btn-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
 
     button {
       cursor: pointer;
       border: none;
       border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 13px;
+      padding: 7px 12px;
+      font-size: 12.5px;
       font-weight: 600;
       transition: 0.2s;
     }
 
-    .btn-print { background: #16a34a; color: #fff; }
+    .btn-print { background: var(--green); color: #fff; }
     .btn-print:hover { background: #15803d; }
-    .btn-add { background: #2563eb; color: #fff; }
+    .btn-add { background: var(--blue); color: #fff; }
     .btn-add:hover { background: #1d4ed8; }
-    .btn-del { background: #dc2626; color: #fff; padding: 5px 10px; font-size: 12px; }
     .btn-save { background: #475569; color: #fff; }
+    .btn-gen { background: #d97706; color: #fff; }
+    .btn-del { background: #dc2626; color: #fff; padding: 4px 9px; font-size: 11px; }
 
-    /* TAB NAVIGASI */
+    /* ===== TAB NAVIGASI DESKTOP (TIDAK DICETAK) ===== */
     .nav-tabs {
       display: flex;
       background: #fff;
@@ -95,30 +94,35 @@
       border-radius: 0;
       border-bottom: 3px solid transparent;
       white-space: nowrap;
+      font-size: 13px;
     }
 
     .nav-tab.active {
-      color: #0f172a;
+      color: var(--primary);
       border-bottom-color: var(--brand);
       font-weight: 700;
     }
 
     .container {
-      max-width: 960px;
-      margin: 18px auto;
+      max-width: 1000px;
+      margin: 16px auto;
       padding: 0 12px;
     }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* KAD KAWALAN MINGGU (TIDAK DICETAK) */
-    .control-bar {
-      background: #fff;
+    .card {
+      background: var(--card-bg);
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 12px;
+      padding: 16px;
       margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    /* ===== KAWALAN MINGGU ===== */
+    .control-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -126,19 +130,70 @@
       justify-content: space-between;
     }
 
-    .control-bar select, .control-bar input {
+    .control-bar select {
       padding: 6px 10px;
       border: 1px solid #94a3b8;
       border-radius: 6px;
       font-size: 13px;
+      font-weight: 600;
     }
 
-    /* HELAIAN RPH MENGIKUT FORMAT SMK BANDAR SAUJANA PUTRA */
+    /* ===== UPLOAD JADUAL ===== */
+    .upload-box {
+      border: 2px dashed #64748b;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .upload-box:hover { border-color: var(--blue); background: #eff6ff; }
+    #schedulePreview {
+      max-width: 100%;
+      max-height: 260px;
+      margin-top: 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      display: none;
+    }
+
+    /* ===== JADUAL WAKTU ===== */
+    .table-scroll { overflow-x: auto; }
+    table.sched-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      min-width: 720px;
+    }
+    table.sched-table th, table.sched-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    table.sched-table th {
+      background: var(--primary);
+      color: #fff;
+      font-size: 10.5px;
+    }
+    table.sched-table td.hari-col {
+      background: #e2e8f0;
+      font-weight: 700;
+    }
+    table.sched-table td.slot-cell {
+      cursor: pointer;
+      min-width: 70px;
+      height: 44px;
+    }
+    table.sched-table td.slot-cell:hover { background: #e0f2fe; }
+    .slot-tnd { background: #dcfce7; font-weight: 700; color: #166534; }
+    .slot-ask { background: #dbeafe; font-weight: 700; color: #1e40af; }
+
+    /* ===== HELAIAN eRPH (FORMAT SMK BANDAR SAUJANA PUTRA) ===== */
     .rph-sheet {
       background: #fff;
       border: 1px solid #94a3b8;
-      padding: 20px;
-      margin-bottom: 24px;
+      padding: 18px;
+      margin-bottom: 22px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.06);
       page-break-after: always;
       break-after: page;
@@ -146,47 +201,43 @@
 
     .rph-header {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       border-bottom: 2px solid #0f172a;
-      padding-bottom: 10px;
+      padding-bottom: 8px;
       position: relative;
     }
 
     .rph-logo {
-      height: 68px;
+      height: 66px;
       width: auto;
       margin-bottom: 4px;
     }
 
     .rph-school {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       margin: 2px 0;
     }
 
     .rph-subtitle {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       margin: 0;
       color: #334155;
     }
 
-    .rph-actions {
-      position: absolute;
-      top: 0;
-      right: 0;
-    }
+    .rph-actions { position: absolute; top: 0; right: 0; }
 
     table.rph-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     table.rph-table td, table.rph-table th {
       border: 1px solid #334155;
-      padding: 6px 8px;
+      padding: 5px 7px;
       vertical-align: top;
     }
 
@@ -194,17 +245,13 @@
       background: var(--header-bg);
       font-weight: 700;
       width: 22%;
-      color: #0f172a;
+      font-size: 10.5px;
       text-transform: uppercase;
-      font-size: 11px;
+      color: #0f172a;
     }
 
-    td.val {
-      background: #fff;
-      width: 28%;
-    }
+    td.val { background: #fff; width: 28%; }
 
-    /* INPUT, SELECT & TEXTAREA DALAM JADUAL */
     .rph-table input[type="text"],
     .rph-table input[type="date"],
     .rph-table select,
@@ -221,14 +268,13 @@
 
     .rph-table textarea {
       resize: vertical;
-      min-height: 48px;
       line-height: 1.4;
     }
 
-    /* ASPIRASI MURID (TAJUK DIKUNCI, KOTAK BOLEH TICK) */
+    /* ASPIRASI MURID (TEKS DIKUNCI, KOTAK BOLEH TICK) */
     .aspirasi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 6px;
       padding: 2px 0;
     }
@@ -237,30 +283,30 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      user-select: none; /* kunci teks daripada diedit */
+      font-size: 11px;
+      font-weight: 700;
+      user-select: none;
       cursor: pointer;
     }
 
     .aspirasi-item input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       cursor: pointer;
       accent-color: #0f172a;
     }
 
-    /* PAPARAN CETAK (PDF) — HANYA eRPH SAHAJA */
+    /* ===== CETAKAN / PDF — HANYA eRPH SAHAJA ===== */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 10mm;
+        margin: 8mm;
       }
 
       body {
-        background: #fff;
-        padding: 0;
-        margin: 0;
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
       }
 
       .topbar,
@@ -273,9 +319,9 @@
       }
 
       .container {
-        max-width: 100%;
-        margin: 0;
-        padding: 0;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
 
       #tab-rph {
@@ -283,20 +329,19 @@
       }
 
       .rph-sheet {
-        border: none;
-        box-shadow: none;
-        padding: 0;
-        margin: 0;
-        page-break-after: always;
-        break-after: page;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
       }
 
       .rph-sheet:last-child {
-        page-break-after: auto;
-        break-after: auto;
+        page-break-after: auto !important;
+        break-after: auto !important;
       }
 
-      /* Kemaskan kotak input/select/textarea supaya nampak seperti dokumen rasmi */
       .rph-table input[type="text"],
       .rph-table input[type="date"],
       .rph-table select,
@@ -311,37 +356,31 @@
       }
     }
 
-    /* NAVIGASI BAWAH TELEFON */
+    /* ===== NAVIGASI BAWAH TELEFON ===== */
     .mobile-nav {
       display: none;
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #0f172a;
-      color: #fff;
+      background: var(--primary);
       justify-content: space-around;
       padding: 8px 0;
-      z-index: 60;
+      z-index: 120;
     }
-
     .mobile-nav button {
       background: transparent;
       color: #cbd5e1;
       font-size: 11px;
-      padding: 4px 10px;
+      padding: 4px 8px;
     }
-
-    .mobile-nav button.active {
-      color: #fff;
-      font-weight: 700;
-    }
+    .mobile-nav button.active { color: #fff; font-weight: 700; }
 
     @media (max-width: 720px) {
       .nav-tabs { display: none; }
       .mobile-nav { display: flex; }
       td.lbl, td.val { display: block; width: 100%; }
-      .rph-actions { position: static; margin-top: 8px; }
+      .rph-actions { position: static; margin-top: 6px; }
     }
   </style>
 </head>
@@ -354,53 +393,82 @@
       <span>Sistem eRPH 2027 — SMK Bandar Saujana Putra</span>
     </div>
     <div class="btn-group">
-      <button class="btn-add" onclick="addRPHCard()">+ Tambah Kelas / RPH</button>
+      <button class="btn-add" onclick="addRPHCard()">+ Tambah RPH</button>
       <button class="btn-save" onclick="saveData(true)">Simpan</button>
-      <button class="btn-print" onclick="window.print()">Cetak / Muat Turun PDF (eRPH Sahaja)</button>
+      <button class="btn-print" onclick="window.print()">Download PDF (eRPH Sahaja)</button>
     </div>
   </header>
 
-  <!-- TAB MENU (TIDAK DICETAK) -->
+  <!-- TAB MENU -->
   <nav class="nav-tabs non-erph-section">
-    <button class="nav-tab active" onclick="switchTab('tab-rph', this)">eRPH Mingguan</button>
-    <button class="nav-tab" onclick="switchTab('tab-giliran', this)">Tetapan Giliran Projek</button>
-    <button class="nav-tab" onclick="switchTab('tab-jadual', this)">Jadual Waktu</button>
+    <button class="nav-tab active" onclick="switchTab('tab-rph', this)">1. eRPH Mingguan</button>
+    <button class="nav-tab" onclick="switchTab('tab-giliran', this)">2. Tetapan Giliran Projek</button>
+    <button class="nav-tab" onclick="switchTab('tab-jadual', this)">3. Muat Naik & Jadual Waktu</button>
   </nav>
 
   <main class="container">
 
-    <!-- TAB 1: eRPH MINGGUAN (SATU-SATUNYA BAHAGIAN YANG DICETAK KE PDF) -->
+    <!-- ==================== TAB 1: eRPH MINGGUAN ==================== -->
     <section id="tab-rph" class="tab-panel active">
-      <div class="control-bar non-erph-section">
-        <div>
+      <div class="card control-bar non-erph-section">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <strong>Pilih Minggu:</strong>
           <select id="weekSelect" onchange="changeWeek(this.value)"></select>
+          <button class="btn-gen" onclick="generateWeekFromSchedule()">⚡ Jana Semula Dari Jadual</button>
         </div>
         <div style="font-size:12px; color:#475569;">
-          💡 Apabila anda tekan <strong>Cetak / Muat Turun PDF</strong>, hanya helaian RPH di bawah sahaja akan dicetak.
+          Bila tekan <strong>Download PDF</strong>, <u>hanya helaian eRPH sahaja</u> yang akan dicetak.
         </div>
       </div>
 
       <div id="rphContainer"></div>
     </section>
 
-    <!-- TAB 2: TETAPAN GILIRAN PROJEK (TIDAK DICETAK) -->
+    <!-- ==================== TAB 2: GILIRAN PROJEK ==================== -->
     <section id="tab-giliran" class="tab-panel non-erph-section">
-      <div class="rph-sheet" style="page-break-after: auto;">
-        <h3>Tetapan Giliran Projek TnD Tingkatan 1</h3>
+      <div class="card">
+        <h3 style="margin-top:0;">Tetapan Giliran Projek TnD Tingkatan 1</h3>
         <p style="font-size:13px; color:#475569;">
-          Bahagian ini adalah untuk rujukan giliran projek (Projek 1.0 Penyiasat Muda, Projek 2.0 Promo Saji, Projek 3.0 Adiwira Digital). Ia <strong>tidak akan</strong> dimasukkan ke dalam cetakan PDF eRPH.
+          Fasa 1 (M2–M14) → Fasa 2 (M16–M25) → Fasa 3 (M26–M34). Perubahan giliran akan digunakan apabila anda klik <strong>Jana Semula Dari Jadual</strong> di Tab eRPH.
         </p>
+        <div class="table-scroll">
+          <table class="sched-table">
+            <thead>
+              <tr>
+                <th>KELAS</th>
+                <th>KUMPULAN GILIRAN</th>
+                <th>FASA 1 (M2–M14)</th>
+                <th>FASA 2 (M16–M25)</th>
+                <th>FASA 3 (M26–M34)</th>
+              </tr>
+            </thead>
+            <tbody id="giliranBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 3: JADUAL WAKTU (TIDAK DICETAK) -->
+    <!-- ==================== TAB 3: MUAT NAIK & JADUAL WAKTU ==================== -->
     <section id="tab-jadual" class="tab-panel non-erph-section">
-      <div class="rph-sheet" style="page-break-after: auto;">
-        <h3>Jadual Waktu Sesi Petang 2027</h3>
-        <p style="font-size:13px; color:#475569;">
-          Bahagian ini adalah untuk rujukan jadual waktu sahaja dan <strong>tidak akan</strong> dimasukkan ke dalam cetakan PDF eRPH.
-        </p>
+      <div class="card">
+        <h3 style="margin-top:0;">Muat Naik Gambar Jadual Waktu</h3>
+        <div class="upload-box" onclick="document.getElementById('schedFileInput').click()">
+          <input type="file" id="schedFileInput" accept="image/*" style="display:none" onchange="previewScheduleImage(event)" />
+          <div style="font-weight:700; color:#1e293b;">📁 Klik di sini untuk pilih gambar jadual (.jpg, .png, .webp)</div>
+          <div style="font-size:12px; color:#64748b; margin-top:4px;">Gambar jadual dipaparkan di bawah sebagai rujukan semasa anda menyunting slot jadual.</div>
+          <img id="schedulePreview" alt="Pratonton Jadual" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">Jadual Waktu Sesi Petang 2027 (12:30 – 6:30)</h3>
+          <button class="btn-gen" onclick="generateWeekFromSchedule(); switchTab('tab-rph', document.querySelector('.nav-tab'));">Jana eRPH Dari Jadual Ini →</button>
+        </div>
+        <p style="font-size:12px; color:#475569; margin-top:0;">Ketik mana-mana kotak waktu untuk menyunting kelas & subjek.</p>
+        <div class="table-scroll">
+          <table class="sched-table" id="schedTable"></table>
+        </div>
       </div>
     </section>
 
@@ -415,7 +483,6 @@
   </nav>
 
   <script>
-    // DATA PILIHAN DROPDOWN: TOPIK, KOD SP & NILAI MURNI
     const SUBJEK_DATA = {
       "Teknologi dan Digital (TnD)": {
         topik: [
@@ -474,273 +541,55 @@
       { id: "identiti", label: "IDENTITI NASIONAL" }
     ];
 
-    let state = JSON.parse(localStorage.getItem("erph_smkbsp_2027_v2")) || {
-      activeWeek: 9,
-      entries: {
-        9: [
-          {
-            guru: "JASNIAZIRA BINTI SAIDIN",
-            tarikh: "2027-02-28",
-            hari: "AHAD",
-            minggu: 9,
-            kelas: "1 ALFA",
-            subjek: "Teknologi dan Digital (TnD)",
-            masaMula: "1.10 pm",
-            masaTamat: "2.10 pm",
-            tingkatan: "1",
-            kehadiran: "",
-            tema: "Projek 1.0: Penyiasat Muda (Teknologi Kelestarian)",
-            topik: "1.3 Membaik Pulih dan Menilai",
-            sp: "1.3.1 (i) Membaik pulih kerosakan peralatan elektrik pada set simulasi",
-            nilaiMurni: "Bekerjasama & Beretika",
-            aspirasi: ["pengetahuan", "berfikir"],
-            objektif: "Pada akhir pengajaran dan pembelajaran, murid-murid dapat:\n1. Memahami dan mengaplikasikan konsep bagi topik dengan baik.",
-            induksi: "Murid berkongsi pengalaman sedia ada dan mengimbas pembelajaran terdahulu.",
-            aktivitiIsi: "Aktiviti 1\nMurid dibahagikan kepada 3 aras:\n1. Aras tinggi: Melaksanakan cabaran lanjutan tanpa bantuan.\n2. Aras sederhana: Melaksanakan aktiviti berdasarkan panduan.\n3. Aras rendah: Melaksanakan aktiviti dengan bimbingan guru.\n\nAktiviti 2\n1. Murid membuat semakan rakan sebaya (Peer Review / AfL).",
-            penutup: "Guru memberi penghargaan kepada murid yang memberikan kerjasama dan merumuskan isi pelajaran.",
-            bbm: "Nota, Bahan Bercetak, Peralatan Makmal/Bengkel",
-            pentaksiran: "PENILAIAN PBD / PENTAKSIRAN BILIK DARJAH",
-            refleksi: "PdP berjalan dengan lancar. __ / __ murid dapat menguasai objektif pembelajaran.",
-            disahkanOleh: "",
-            catatanPentadbir: ""
-          }
-        ]
-      }
+    const PERIODS = [
+      "12:30-1:10", "1:10-1:40", "1:40-2:10", "2:10-2:40", "2:40-3:10",
+      "3:10-3:50", "3:50-4:20", "4:20-4:50", "4:50-5:20", "5:20-6:20"
+    ];
+    const DAYS = ["AHAD", "ISNIN", "SELASA", "RABU", "KHAMIS"];
+
+    const DEFAULT_GILIRAN = {
+      "1 ALFA": "1→2→3",
+      "1 BETA": "1→2→3",
+      "1 GAMMA": "2→3→1",
+      "1 DELTA": "3→1→2"
     };
 
-    function initWeekDropdown() {
-      const sel = document.getElementById("weekSelect");
-      sel.innerHTML = "";
-      for (let w = 1; w <= 44; w++) {
-        const opt = document.createElement("option");
-        opt.value = w;
-        opt.textContent = "Minggu " + w;
-        if (w == state.activeWeek) opt.selected = true;
-        sel.appendChild(opt);
-      }
-    }
+    const DEFAULT_SCHEDULE = {
+      "AHAD":   ["", "TnD 1 ALFA", "", "TnD 1 BETA", "", "", "ASK 2 ALFA", "", "", ""],
+      "ISNIN":  ["", "TnD 1 GAMMA", "", "TnD 1 DELTA", "", "", "ASK 2 KAA", "", "", "TnD 1 ALFA"],
+      "SELASA": ["", "TnD 1 BETA", "", "TnD 1 GAMMA", "", "", "", "", "ASK 2 ALFA", ""],
+      "RABU":   ["", "TnD 1 DELTA", "", "TnD 1 ALFA", "", "", "", "ASK 2 KAA", "", "TnD 1 BETA"],
+      "KHAMIS": ["", "", "", "", "", "TnD 1 GAMMA", "", "", "", "TnD 1 DELTA"]
+    };
 
-    function changeWeek(w) {
-      state.activeWeek = Number(w);
-      if (!state.entries[state.activeWeek]) state.entries[state.activeWeek] = [];
-      saveData(false);
-      renderRPH();
-    }
+    let state = JSON.parse(localStorage.getItem("erph_smkbsp_2027_full")) || {
+      activeWeek: 9,
+      giliran: DEFAULT_GILIRAN,
+      schedule: DEFAULT_SCHEDULE,
+      entries: {}
+    };
 
-    function addRPHCard() {
-      if (!state.entries[state.activeWeek]) state.entries[state.activeWeek] = [];
-      state.entries[state.activeWeek].push({
+    function createEntryFromSlot(day, timeRange, slotText, week) {
+      const isASK = slotText.toUpperCase().includes("ASK");
+      const subjek = isASK ? "Asas Sains Komputer (ASK)" : "Teknologi dan Digital (TnD)";
+      const kelas = slotText.replace(/^(TnD|ASK)\s*/i, "").trim() || "1 ALFA";
+      const tingkatan = isASK ? "2" : "1";
+      const [masaMula, masaTamat] = timeRange.split("-");
+      const sd = SUBJEK_DATA[subjek];
+
+      return {
         guru: "JASNIAZIRA BINTI SAIDIN",
         tarikh: "",
-        hari: "SELASA",
-        minggu: state.activeWeek,
-        kelas: "1 BETA",
-        subjek: "Teknologi dan Digital (TnD)",
-        masaMula: "2.10 pm",
-        masaTamat: "3.10 pm",
-        tingkatan: "1",
+        hari: day,
+        minggu: week,
+        kelas: kelas,
+        subjek: subjek,
+        masaMula: masaMula || "1:10",
+        masaTamat: masaTamat || "2:10",
+        tingkatan: tingkatan,
         kehadiran: "",
-        tema: "Projek 1.0: Penyiasat Muda",
-        topik: SUBJEK_DATA["Teknologi dan Digital (TnD)"].topik[0],
-        sp: SUBJEK_DATA["Teknologi dan Digital (TnD)"].sp[0],
+        tema: isASK ? "1.0 PERWAKILAN DATA" : "Projek 1.0: Penyiasat Muda (Teknologi Kelestarian)",
+        topik: sd.topik[isASK ? 0 : 2],
+        sp: sd.sp[0],
         nilaiMurni: NILAI_MURNI_LIST[0],
-        aspirasi: ["pengetahuan"],
-        objektif: "Pada akhir pengajaran dan pembelajaran, murid-murid dapat:\n1. ",
-        induksi: "Murid berkongsi pengalaman sedia ada.",
-        aktivitiIsi: "Aktiviti 1\n1. Aras tinggi: \n2. Aras sederhana: \n3. Aras rendah: \n\nAktiviti 2\n1. Semakan rakan sebaya (AfL).",
-        penutup: "Guru memberi penghargaan kepada murid yang memberikan kerjasama.",
-        bbm: "Nota, Bahan Bercetak",
-        pentaksiran: "PENILAIAN PBD",
-        refleksi: "",
-        disahkanOleh: "",
-        catatanPentadbir: ""
-      });
-      saveData(false);
-      renderRPH();
-    }
-
-    function deleteRPH(idx) {
-      if (confirm("Padam helaian RPH ini?")) {
-        state.entries[state.activeWeek].splice(idx, 1);
-        saveData(false);
-        renderRPH();
-      }
-    }
-
-    function updateField(idx, field, val) {
-      state.entries[state.activeWeek][idx][field] = val;
-      if (field === "subjek") {
-        state.entries[state.activeWeek][idx].topik = SUBJEK_DATA[val].topik[0];
-        state.entries[state.activeWeek][idx].sp = SUBJEK_DATA[val].sp[0];
-        renderRPH();
-      }
-      saveData(false);
-    }
-
-    function toggleAspirasi(idx, aspId) {
-      const arr = state.entries[state.activeWeek][idx].aspirasi || [];
-      const pos = arr.indexOf(aspId);
-      if (pos >= 0) arr.splice(pos, 1);
-      else arr.push(aspId);
-      state.entries[state.activeWeek][idx].aspirasi = arr;
-      saveData(false);
-    }
-
-    function renderRPH() {
-      const container = document.getElementById("rphContainer");
-      const list = state.entries[state.activeWeek] || [];
-      if (list.length === 0) {
-        container.innerHTML = `<div class="rph-sheet" style="text-align:center; padding:40px; color:#64748b;">
-          Tiada RPH bagi Minggu ${state.activeWeek}. Klik <strong>+ Tambah Kelas / RPH</strong> di atas.
-        </div>`;
-        return;
-      }
-
-      container.innerHTML = list.map((item, idx) => {
-        const sd = SUBJEK_DATA[item.subjek] || SUBJEK_DATA["Teknologi dan Digital (TnD)"];
-        const topikOpts = sd.topik.map(t => `<option value="${t}" ${item.topik === t ? "selected" : ""}>${t}</option>`).join("");
-        const spOpts = sd.sp.map(s => `<option value="${s}" ${item.sp === s ? "selected" : ""}>${s}</option>`).join("");
-        const nilaiOpts = NILAI_MURNI_LIST.map(n => `<option value="${n}" ${item.nilaiMurni === n ? "selected" : ""}>${n}</option>`).join("");
-
-        const aspirasiHTML = ASPIRASI_LIST.map(a => `
-          <label class="aspirasi-item">
-            <input type="checkbox" ${((item.aspirasi || []).includes(a.id)) ? "checked" : ""} onchange="toggleAspirasi(${idx}, '${a.id}')" />
-            <span>${a.label}</span>
-          </label>
-        `).join("");
-
-        return `
-        <article class="rph-sheet">
-          <div class="rph-header">
-            <div class="rph-actions non-erph-section">
-              <button class="btn-del" onclick="deleteRPH(${idx})">Padam</button>
-            </div>
-            <img class="rph-logo" src="LOGO WHITE.png" alt="Logo SMK Bandar Saujana Putra" onerror="this.style.display='none'" />
-            <div class="rph-school">SEKOLAH MENENGAH KEBANGSAAN BANDAR SAUJANA PUTRA</div>
-            <p class="rph-subtitle">RANCANGAN PELAJARAN HARIAN 2027</p>
-          </div>
-
-          <table class="rph-table">
-            <tr>
-              <td class="lbl">NAMA GURU</td>
-              <td class="val" colspan="3"><input type="text" value="${item.guru}" oninput="updateField(${idx}, 'guru', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="lbl">TARIKH</td>
-              <td class="val"><input type="date" value="${item.tarikh}" onchange="updateField(${idx}, 'tarikh', this.value)" /></td>
-              <td class="lbl">HARI</td>
-              <td class="val"><input type="text" value="${item.hari}" oninput="updateField(${idx}, 'hari', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="lbl">MINGGU</td>
-              <td class="val"><input type="text" value="${item.minggu}" oninput="updateField(${idx}, 'minggu', this.value)" /></td>
-              <td class="lbl">NAMA KELAS</td>
-              <td class="val"><input type="text" value="${item.kelas}" oninput="updateField(${idx}, 'kelas', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="lbl">SUBJEK</td>
-              <td class="val">
-                <select onchange="updateField(${idx}, 'subjek', this.value)">
-                  <option value="Teknologi dan Digital (TnD)" ${item.subjek === "Teknologi dan Digital (TnD)" ? "selected" : ""}>Teknologi dan Digital (TnD)</option>
-                  <option value="Asas Sains Komputer (ASK)" ${item.subjek === "Asas Sains Komputer (ASK)" ? "selected" : ""}>Asas Sains Komputer (ASK)</option>
-                </select>
-              </td>
-              <td class="lbl">TINGKATAN</td>
-              <td class="val"><input type="text" value="${item.tingkatan}" oninput="updateField(${idx}, 'tingkatan', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="lbl">MASA MULA</td>
-              <td class="val"><input type="text" value="${item.masaMula}" oninput="updateField(${idx}, 'masaMula', this.value)" /></td>
-              <td class="lbl">MASA TAMAT</td>
-              <td class="val"><input type="text" value="${item.masaTamat}" oninput="updateField(${idx}, 'masaTamat', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="lbl">KEHADIRAN</td>
-              <td class="val" colspan="3"><input type="text" placeholder="Contoh: 32 / 35" value="${item.kehadiran}" oninput="updateField(${idx}, 'kehadiran', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="lbl">TEMA / BIDANG / TERAS</td>
-              <td class="val" colspan="3"><input type="text" value="${item.tema}" oninput="updateField(${idx}, 'tema', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="lbl">TAJUK / TOPIK (Dropdown)</td>
-              <td class="val" colspan="3">
-                <select onchange="updateField(${idx}, 'topik', this.value)">${topikOpts}</select>
-              </td>
-            </tr>
-            <tr>
-              <td class="lbl">KOD STANDARD PEMBELAJARAN (Dropdown)</td>
-              <td class="val" colspan="3">
-                <select onchange="updateField(${idx}, 'sp', this.value)">${spOpts}</select>
-              </td>
-            </tr>
-            <tr>
-              <td class="lbl">NILAI MURNI (Dropdown)</td>
-              <td class="val" colspan="3">
-                <select onchange="updateField(${idx}, 'nilaiMurni', this.value)">${nilaiOpts}</select>
-              </td>
-            </tr>
-            <tr>
-              <td class="lbl">ASPIRASI MURID<br/><span style="font-weight:400; font-size:10px;">(Tanda sahaja, teks dikunci)</span></td>
-              <td class="val" colspan="3">
-                <div class="aspirasi-grid">${aspirasiHTML}</div>
-              </td>
-            </tr>
-            <tr>
-              <td class="lbl">OBJEKTIF</td>
-              <td class="val" colspan="3"><textarea rows="3" oninput="updateField(${idx}, 'objektif', this.value)">${item.objektif}</textarea></td>
-            </tr>
-            <tr>
-              <td class="lbl">INDUKSI</td>
-              <td class="val" colspan="3"><textarea rows="2" oninput="updateField(${idx}, 'induksi', this.value)">${item.induksi}</textarea></td>
-            </tr>
-            <tr>
-              <td class="lbl">AKTIVITI / ISI</td>
-              <td class="val" colspan="3"><textarea rows="6" oninput="updateField(${idx}, 'aktivitiIsi', this.value)">${item.aktivitiIsi}</textarea></td>
-            </tr>
-            <tr>
-              <td class="lbl">PENUTUP</td>
-              <td class="val" colspan="3"><textarea rows="2" oninput="updateField(${idx}, 'penutup', this.value)">${item.penutup}</textarea></td>
-            </tr>
-            <tr>
-              <td class="lbl">BBM</td>
-              <td class="val"><input type="text" value="${item.bbm}" oninput="updateField(${idx}, 'bbm', this.value)" /></td>
-              <td class="lbl">KAEDAH PENTAKSIRAN BILIK DARJAH</td>
-              <td class="val"><input type="text" value="${item.pentaksiran}" oninput="updateField(${idx}, 'pentaksiran', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="lbl">REFLEKSI</td>
-              <td class="val" colspan="3"><textarea rows="2" oninput="updateField(${idx}, 'refleksi', this.value)">${item.refleksi}</textarea></td>
-            </tr>
-            <tr>
-              <td class="lbl">DISAHKAN OLEH</td>
-              <td class="val"><input type="text" value="${item.disahkanOleh}" oninput="updateField(${idx}, 'disahkanOleh', this.value)" /></td>
-              <td class="lbl">CATATAN PENTADBIR</td>
-              <td class="val"><input type="text" value="${item.catatanPentadbir}" oninput="updateField(${idx}, 'catatanPentadbir', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="lbl">TANDATANGAN PENTADBIR</td>
-              <td class="val" colspan="3" style="height:38px;"></td>
-            </tr>
-          </table>
-        </article>`;
-      }).join("");
-    }
-
-    function switchTab(tabId, btn) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      document.getElementById(tabId).classList.add("active");
-      document.querySelectorAll(".nav-tab, .mobile-nav button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
-
-    function saveData(showAlert) {
-      localStorage.setItem("erph_smkbsp_2027_v2", JSON.stringify(state));
-      if (showAlert) alert("Data eRPH berjaya disimpan!");
-    }
-
-    initWeekDropdown();
-    renderRPH();
-  </script>
-</body>
-</html>
+        aspirasi: ["pengetahuan", "ber
