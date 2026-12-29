@@ -27,155 +27,37 @@
     }
   </script>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .rph-edit {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 6px 8px;
-      font-size: 13px;
-      line-height: 1.4;
-      color: #0f172a;
-      transition: all 0.15s ease;
-    }
-    .rph-edit:focus {
-      outline: none;
-      border-color: #f59e0b;
-      background-color: #fffbeb;
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
-    }
-
-    .rph-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: 2px solid #0f172a;
-      font-size: 11.5px;
-      background-color: #ffffff;
-    }
-    .rph-table th, .rph-table td {
-      border: 1px solid #334155;
-      padding: 6px 8px;
-      vertical-align: top;
-    }
-    .rph-label {
-      background-color: #e2e8f0;
-      font-weight: 700;
-      color: #0f172a;
-      font-size: 11px;
-      text-transform: uppercase;
-    }
-
-    .asc-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      border: 2px solid #0f172a;
-      min-width: 780px;
-    }
-    .asc-table th, .asc-table td {
-      border-right: 1px solid #94a3b8;
-      border-bottom: 1px solid #94a3b8;
-      text-align: center;
-      vertical-align: middle;
-    }
-    .asc-sticky-col {
-      position: sticky;
-      left: 0;
-      z-index: 10;
-      box-shadow: 2px 0 4px rgba(15, 23, 42, 0.08);
-    }
-    .asc-slot {
-      height: 62px;
-      cursor: pointer;
-      padding: 4px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .asc-slot:hover {
-      outline: 2px solid #f59e0b;
-      outline-offset: -2px;
-    }
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #0f172a; -webkit-tap-highlight-color: transparent; }
+    .rph-edit { width: 100%; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; font-size: 13px; line-height: 1.4; color: #0f172a; transition: all 0.15s ease; }
+    .rph-edit:focus { outline: none; border-color: #f59e0b; background-color: #fffbeb; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2); }
+    .rph-table { width: 100%; border-collapse: collapse; border: 2px solid #0f172a; font-size: 11.5px; background-color: #ffffff; }
+    .rph-table th, .rph-table td { border: 1px solid #334155; padding: 6px 8px; vertical-align: top; }
+    .rph-label { background-color: #e2e8f0; font-weight: 700; color: #0f172a; font-size: 11px; text-transform: uppercase; }
+    .asc-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid #0f172a; min-width: 780px; }
+    .asc-table th, .asc-table td { border-right: 1px solid #94a3b8; border-bottom: 1px solid #94a3b8; text-align: center; vertical-align: middle; }
+    .asc-sticky-col { position: sticky; left: 0; z-index: 10; box-shadow: 2px 0 4px rgba(15, 23, 42, 0.08); }
+    .asc-slot { height: 62px; cursor: pointer; padding: 4px; font-size: 11px; font-weight: 600; }
+    .asc-slot:hover { outline: 2px solid #f59e0b; outline-offset: -2px; }
     .slot-tnd { background-color: #eff6ff !important; color: #1e40af; }
     .slot-ask { background-color: #fef3c7 !important; color: #92400e; }
-
-    .aspirasi-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      user-select: none;
-      cursor: pointer;
-    }
-    .aspirasi-item input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
-      accent-color: #0f172a;
-      cursor: pointer;
-    }
-
+    .aspirasi-item { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; user-select: none; cursor: pointer; }
+    .aspirasi-item input[type="checkbox"] { width: 15px; height: 15px; accent-color: #0f172a; cursor: pointer; }
     .main-content-pad { padding-bottom: 84px; }
     @media (min-width: 768px) { .main-content-pad { padding-bottom: 24px; } }
-
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 8mm;
-      }
-      html, body {
-        background: #ffffff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
+      @page { size: A4 portrait; margin: 8mm; }
+      html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .no-print { display: none !important; }
-      main, #tab-rph, #rphContainer {
-        max-width: 100% !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        display: block !important;
-      }
-      .rph-card {
-        box-shadow: none !important;
-        border: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        page-break-after: always !important;
-        break-after: page !important;
-      }
-      .rph-card:last-child {
-        page-break-after: auto !important;
-        break-after: auto !important;
-      }
-      .rph-edit {
-        border: none !important;
-        background: transparent !important;
-        padding: 0 !important;
-        appearance: none !important;
-        -webkit-appearance: none !important;
-        resize: none !important;
-        overflow: visible !important;
-        font-size: 11px !important;
-      }
-      .rph-label {
-        background-color: #e2e8f0 !important;
-        color: #0f172a !important;
-      }
+      main, #tab-rph, #rphContainer { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; display: block !important; }
+      .rph-card { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; page-break-after: always !important; break-after: page !important; }
+      .rph-card:last-child { page-break-after: auto !important; break-after: auto !important; }
+      .rph-edit { border: none !important; background: transparent !important; padding: 0 !important; appearance: none !important; -webkit-appearance: none !important; resize: none !important; overflow: visible !important; font-size: 11px !important; }
+      .rph-label { background-color: #e2e8f0 !important; color: #0f172a !important; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Toast Notification -->
   <div id="toastBox" class="no-print fixed bottom-20 md:bottom-5 right-4 left-4 md:left-auto z-50 hidden">
     <div class="bg-smk-navy text-white px-4 py-3 rounded-xl shadow-lg border border-smk-gold/40 flex items-center gap-2.5 text-sm font-medium">
       <span class="w-2.5 h-2.5 rounded-full bg-smk-gold shrink-0"></span>
@@ -183,7 +65,6 @@
     </div>
   </div>
 
-  <!-- Top Header -->
   <header class="no-print bg-smk-navy text-white shadow-md sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-3 sm:px-6">
       <div class="py-2.5 sm:py-3 flex items-center justify-between gap-2 md:border-b md:border-slate-700/70">
@@ -193,89 +74,41 @@
             <h1 class="text-xs sm:text-lg font-extrabold tracking-tight text-white leading-tight truncate">
               eRPH 2027 <span class="hidden sm:inline text-smk-gold">— SMK Bandar Saujana Putra</span>
             </h1>
-            <p class="text-[10px] sm:text-xs text-slate-300 truncate">
-              Pn. Jasniazira &bull; TnD T1 &amp; ASK T2
-            </p>
+            <p class="text-[10px] sm:text-xs text-slate-300 truncate">Pn. Jasniazira &bull; TnD T1 &amp; ASK T2</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button onclick="saveData(true)" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition whitespace-nowrap">
-            Simpan
-          </button>
+          <button onclick="saveData(true)" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition whitespace-nowrap">Simpan</button>
           <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition whitespace-nowrap">
             <span class="hidden sm:inline">Download PDF (eRPH Sahaja)</span>
             <span class="sm:hidden">PDF</span>
           </button>
         </div>
       </div>
-
-      <!-- Desktop Tabs -->
       <nav class="hidden md:flex gap-1 pt-2 -mb-px">
-        <button onclick="switchTab('tab-settings')" id="btn-tab-settings" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 transition">
-          1. Tetapan &amp; Projek TnD
-        </button>
-        <button onclick="switchTab('tab-schedule')" id="btn-tab-schedule" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 transition">
-          2. Muat Naik &amp; Jadual Waktu
-        </button>
-        <button onclick="switchTab('tab-rph')" id="btn-tab-rph" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 transition">
-          3. eRPH Mingguan
-        </button>
+        <button onclick="switchTab('tab-settings')" id="btn-tab-settings" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 transition">1. Tetapan &amp; Projek TnD</button>
+        <button onclick="switchTab('tab-schedule')" id="btn-tab-schedule" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 transition">2. Muat Naik &amp; Jadual Waktu</button>
+        <button onclick="switchTab('tab-rph')" id="btn-tab-rph" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 transition">3. eRPH Mingguan</button>
       </nav>
     </div>
   </header>
 
-  <!-- Mobile Bottom Nav -->
   <nav class="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 bg-smk-navy border-t border-slate-700 grid grid-cols-3 text-white">
-    <button onclick="switchTab('tab-settings')" id="mbtn-tab-settings" class="mtab-btn py-2.5 text-xs font-semibold flex flex-col items-center justify-center gap-0.5">
-      <span>⚙️</span>
-      <span>Projek TnD</span>
-    </button>
-    <button onclick="switchTab('tab-schedule')" id="mbtn-tab-schedule" class="mtab-btn py-2.5 text-xs font-semibold flex flex-col items-center justify-center gap-0.5">
-      <span>📅</span>
-      <span>Jadual Waktu</span>
-    </button>
-    <button onclick="switchTab('tab-rph')" id="mbtn-tab-rph" class="mtab-btn py-2.5 text-xs font-semibold flex flex-col items-center justify-center gap-0.5">
-      <span>📝</span>
-      <span>eRPH</span>
-    </button>
+    <button onclick="switchTab('tab-settings')" id="mbtn-tab-settings" class="mtab-btn py-2.5 text-xs font-semibold flex flex-col items-center justify-center gap-0.5"><span>⚙️</span><span>Projek TnD</span></button>
+    <button onclick="switchTab('tab-schedule')" id="mbtn-tab-schedule" class="mtab-btn py-2.5 text-xs font-semibold flex flex-col items-center justify-center gap-0.5"><span>📅</span><span>Jadual Waktu</span></button>
+    <button onclick="switchTab('tab-rph')" id="mbtn-tab-rph" class="mtab-btn py-2.5 text-xs font-semibold flex flex-col items-center justify-center gap-0.5"><span>📝</span><span>eRPH</span></button>
   </nav>
 
-  <!-- Main Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 main-content-pad">
-
-    <!-- TAB 1: GILIRAN PROJEK -->
     <section id="tab-settings" class="tab-panel no-print hidden space-y-5">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-smk-navy">Tetapan Giliran Projek TnD Tingkatan 1</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">
-              Fasa 1 (M2–M14) &rarr; Fasa 2 (M16–M25) &rarr; Fasa 3 (M26–M34). Perubahan akan digunakan apabila anda klik <strong>Jana Semula Dari Jadual</strong> di Tab eRPH.
-            </p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Fasa 1 (M2–M14) &rarr; Fasa 2 (M16–M25) &rarr; Fasa 3 (M26–M34).</p>
           </div>
-          <button onclick="applyPresetAll()" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-smk-goldLight text-smk-goldDark border border-amber-300 hover:bg-amber-200">
-            Tetapkan Semua: Kump 1 (1→2→3)
-          </button>
+          <button onclick="applyPresetAll()" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-smk-goldLight text-smk-goldDark border border-amber-300 hover:bg-amber-200">Tetapkan Semua: Kump 1 (1→2→3)</button>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
-          <div class="rounded-xl border border-blue-200 bg-blue-50/70 p-3.5">
-            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-blue-700 text-white">PROJEK 1.0</span>
-            <h3 class="font-bold text-slate-900 text-sm mt-1">Penyiasat Muda</h3>
-            <p class="text-xs text-slate-600 mt-0.5">SP 1.1–1.5: Borang digital, keselamatan, amali baik pulih, inovasi AI &amp; laporan.</p>
-          </div>
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
-            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-emerald-700 text-white">PROJEK 2.0</span>
-            <h3 class="font-bold text-slate-900 text-sm mt-1">Promo Saji</h3>
-            <p class="text-xs text-slate-600 mt-0.5">SP 2.1–2.5: Makanan sihat, sanitasi, resipi &amp; kos, amali memasak &amp; promosi digital.</p>
-          </div>
-          <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5">
-            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-600 text-white">PROJEK 3.0</span>
-            <h3 class="font-bold text-slate-900 text-sm mt-1">Adiwira Digital</h3>
-            <p class="text-xs text-slate-600 mt-0.5">SP 3.1–3.5: Konsep permainan, algoritma, UI/UX, kod arahan, ralat &amp; pelancaran.</p>
-          </div>
-        </div>
-
         <div class="overflow-x-auto border border-slate-200 rounded-xl">
           <table class="w-full text-left text-sm min-w-[600px]">
             <thead class="bg-slate-800 text-white text-xs uppercase">
@@ -290,71 +123,49 @@
             <tbody id="rotationTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
           </table>
         </div>
-
-        <div class="mt-4 flex justify-end">
-          <button onclick="switchTab('tab-rph')" class="px-4 py-2 text-xs font-bold rounded-xl bg-smk-navy text-white hover:bg-slate-800">
-            Teruskan ke eRPH →
-          </button>
-        </div>
       </div>
-    </section> <!-- TAB 2: JADUAL WAKTU -->
+    </section>
+
     <section id="tab-schedule" class="tab-panel no-print hidden space-y-4">
       <div class="bg-white rounded-2xl shadow-sm border-2 border-dashed border-amber-400 p-4 sm:p-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="text-sm sm:text-base font-extrabold text-smk-navy">Muat Naik Gambar Jadual Waktu (Rujukan)</h3>
-            <p class="text-xs text-slate-600">Pilih gambar jadual waktu (.jpg, .png, .webp) untuk dipaparkan di bawah sebagai rujukan semasa menyunting slot jadual.</p>
+            <p class="text-xs text-slate-600">Pilih gambar jadual waktu (.jpg, .png, .webp) sebagai rujukan.</p>
           </div>
           <div>
             <input type="file" id="scheduleImageInput" accept="image/*" class="hidden" onchange="previewScheduleImage(event)" />
-            <button onclick="document.getElementById('scheduleImageInput').click()" class="px-4 py-2 text-xs font-bold rounded-xl bg-smk-navy text-white hover:bg-slate-800">
-              Muat Naik Gambar Jadual
-            </button>
+            <button onclick="document.getElementById('scheduleImageInput').click()" class="px-4 py-2 text-xs font-bold rounded-xl bg-smk-navy text-white hover:bg-slate-800">Muat Naik Gambar Jadual</button>
           </div>
         </div>
         <div id="scanPreviewArea" class="hidden mt-3 pt-3 border-t border-slate-200 text-center">
           <img id="scanPreviewImg" src="" alt="Pratonton Jadual" class="max-h-64 mx-auto rounded-lg border border-slate-300" />
         </div>
       </div>
-
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <div>
             <h2 class="text-sm sm:text-lg font-extrabold text-smk-navy">Jadual Waktu Sesi Petang 2027 (12:30 – 6:30)</h2>
             <p class="text-xs text-slate-500">Ketik mana-mana kotak untuk sunting kelas &amp; subjek.</p>
           </div>
-          <button onclick="generateWeekFromSchedule(); switchTab('tab-rph');" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-amber-500 text-smk-navy hover:bg-amber-400">
-            Jana eRPH Dari Jadual Ini →
-          </button>
+          <button onclick="generateWeekFromSchedule(); switchTab('tab-rph');" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-amber-500 text-smk-navy hover:bg-amber-400">Jana eRPH Dari Jadual Ini →</button>
         </div>
-
-        <div class="overflow-x-auto pb-2">
-          <table class="asc-table" id="scheduleTable"></table>
-        </div>
+        <div class="overflow-x-auto pb-2"><table class="asc-table" id="scheduleTable"></table></div>
       </div>
     </section>
 
-    <!-- TAB 3: eRPH MINGGUAN -->
     <section id="tab-rph" class="tab-panel space-y-4">
       <div class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <label for="weekSelect" class="text-xs font-bold text-slate-700">Pilih Minggu:</label>
           <select id="weekSelect" onchange="changeWeek(this.value)" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm font-bold bg-white"></select>
-          <button onclick="generateWeekFromSchedule()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-smk-navy text-xs font-bold">
-            Jana Semula Dari Jadual
-          </button>
-          <button onclick="addRPHCard()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
-            + Tambah RPH
-          </button>
+          <button onclick="generateWeekFromSchedule()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-smk-navy text-xs font-bold">Jana Semula Dari Jadual</button>
+          <button onclick="addRPHCard()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">+ Tambah RPH</button>
         </div>
-        <div class="text-xs text-slate-500">
-          Klik <strong>PDF</strong> di atas — <u>hanya helaian eRPH sahaja</u> akan dicetak.
-        </div>
+        <div class="text-xs text-slate-500">Klik <strong>PDF</strong> di atas — <u>hanya helaian eRPH sahaja</u> akan dicetak.</div>
       </div>
-
       <div id="rphContainer" class="space-y-6"></div>
     </section>
-
   </main>
 
   <script>
@@ -397,15 +208,9 @@
     };
 
     const NILAI_MURNI_LIST = [
-      "Bekerjasama & Beretika",
-      "Berdikari & Bekerjasama",
-      "Kejujuran & Amanah",
-      "Bertanggungjawab",
-      "Kerajinan & Dedikasi",
-      "Hormat-menghormati",
-      "Kreatif & Inovatif",
-      "Berhemah Tinggi",
-      "Rasional & Berdisiplin"
+      "Bekerjasama & Beretika", "Berdikari & Bekerjasama", "Kejujuran & Amanah",
+      "Bertanggungjawab", "Kerajinan & Dedikasi", "Hormat-menghormati",
+      "Kreatif & Inovatif", "Berhemah Tinggi", "Rasional & Berdisiplin"
     ];
 
     const BBM_LIST = [
@@ -418,14 +223,9 @@
     ];
 
     const PENTAKSIRAN_LIST = [
-      "PENILAIAN PBD / PENTAKSIRAN BILIK DARJAH",
-      "PEMERHATIAN",
-      "SOAL JAWAB LISAN",
-      "LATIHAN BERTULIS / LEMBARAN KERJA",
-      "PEMBENTANGAN / LEARNING WALK",
-      "SEMAKAN RAKAN SEBAYA (AfL)",
-      "KUIZ / UJIAN RINGKAS",
-      "PROJEK / AMALI"
+      "PENILAIAN PBD / PENTAKSIRAN BILIK DARJAH", "PEMERHATIAN", "SOAL JAWAB LISAN",
+      "LATIHAN BERTULIS / LEMBARAN KERJA", "PEMBENTANGAN / LEARNING WALK",
+      "SEMAKAN RAKAN SEBAYA (AfL)", "KUIZ / UJIAN RINGKAS", "PROJEK / AMALI"
     ];
 
     const ASPIRASI_LIST = [
@@ -436,7 +236,6 @@
       { id: "identiti", label: "IDENTITI NASIONAL" }
     ];
 
-    // BANK AKTIVITI PELBAGAI (INDUKSI, AKTIVITI 3 ARAS, LEARNING WALK / AfL, PENUTUP & REWARD STICKER)
     const AKTIVITI_BANK = {
       induksi: [
         "Guru meminta murid berkongsi pengalaman sedia ada berkaitan topik menggunakan teknik Share-Your-View.",
@@ -445,36 +244,15 @@
         "Guru memulakan kelas dengan kuiz teka pantas (2 soalan) untuk menarik minat murid dan memperkenalkan Objektif Pembelajaran (LO)."
       ],
       aktiviti1: [
-        "Aktiviti 1 (Pembezaan 3 Aras)
-Murid dibahagikan kepada kumpulan mengikut aras:
-1. Aras tinggi: Menyelesaikan cabaran lanjutan secara kreatif tanpa bantuan.
-2. Aras sederhana: Melaksanakan tugasan berdasarkan panduan/templat yang diberikan.
-3. Aras rendah: Melaksanakan tugasan asas dengan bimbingan berstruktur daripada guru.",
-        "Aktiviti 1 (Penerangan & Kolaboratif)
-1. Guru membimbing konsep utama menggunakan slaid/tunjuk cara.
-2. Murid membincangkan dapatan dalam kumpulan kecil menggunakan peta i-Think.
-   - Aras tinggi: Menjana contoh tambahan dan menerangkan kepada rakan.
-   - Aras sederhana: Melengkapkan tugasan mengikut contoh.
-   - Aras rendah: Melengkapkan latihan berpandu bersama guru.",
-        "Aktiviti 1 (Amali / Penyelesaian Masalah)
-1. Murid menjalankan tugasan kumpulan berkaitan topik:
-   - Aras tinggi: Merekabentuk/membaik pulih dan mencadangkan penambahbaikan.
-   - Aras sederhana: Mengikut langkah kerja standard dengan semakan kendiri.
-   - Aras rendah: Menjalankan langkah asas dengan bantuan rakan sebaya (Guru Muda)."
+        "Aktiviti 1 (Pembezaan 3 Aras)\nMurid dibahagikan kepada kumpulan mengikut aras:\n1. Aras tinggi: Menyelesaikan cabaran lanjutan secara kreatif tanpa bantuan.\n2. Aras sederhana: Melaksanakan tugasan berdasarkan panduan/templat yang diberikan.\n3. Aras rendah: Melaksanakan tugasan asas dengan bimbingan berstruktur daripada guru.",
+        "Aktiviti 1 (Penerangan & Kolaboratif)\n1. Guru membimbing konsep utama menggunakan slaid/tunjuk cara.\n2. Murid membincangkan dapatan dalam kumpulan kecil menggunakan peta i-Think.\n   - Aras tinggi: Menjana contoh tambahan dan menerangkan kepada rakan.\n   - Aras sederhana: Melengkapkan tugasan mengikut contoh.\n   - Aras rendah: Melengkapkan latihan berpandu bersama guru.",
+        "Aktiviti 1 (Amali / Penyelesaian Masalah)\n1. Murid menjalankan tugasan kumpulan berkaitan topik:\n   - Aras tinggi: Merekabentuk/membaik pulih dan mencadangkan penambahbaikan.\n   - Aras sederhana: Mengikut langkah kerja standard dengan semakan kendiri.\n   - Aras rendah: Menjalankan langkah asas dengan bantuan rakan sebaya (Guru Muda)."
       ],
       aflOptions: [
-        "Aktiviti 2 (Learning Walk)
-1. Hasil kerja kumpulan dipamerkan di meja/stesen masing-masing.
-2. Murid bergerak secara berkumpulan (Learning Walk) untuk meneliti hasil kerja kumpulan lain dan memberikan maklum balas menggunakan nota lekat.",
-        "Aktiviti 2 (Semakan Rakan Sebaya / AfL)
-1. Murid menukar hasil kerja dengan pasangan/kumpulan sebelah.
-2. Semakan dilakukan bersama guru berdasarkan Kriteria Kejayaan (AfL).",
-        "Aktiviti 2 (Learning Walk & Gallery Walk)
-1. Wakil kumpulan membentangkan hasil kerja ringkas.
-2. Kumpulan lain menjalankan Learning Walk untuk menilai dan memberi komen membina (Two Stars and a Wish).",
-        "Aktiviti 2 (Think-Pair-Share & AfL)
-1. Murid berfikir secara individu, berbincang secara berpasangan dan berkongsi jawapan bersama kelas.
-2. Guru membuat pentaksiran lisan serta-merta (AfL) untuk mengukuhkan pemahaman."
+        "Aktiviti 2 (Learning Walk)\n1. Hasil kerja kumpulan dipamerkan di meja/stesen masing-masing.\n2. Murid bergerak secara berkumpulan (Learning Walk) untuk meneliti hasil kerja kumpulan lain dan memberikan maklum balas menggunakan nota lekat.",
+        "Aktiviti 2 (Semakan Rakan Sebaya / AfL)\n1. Murid menukar hasil kerja dengan pasangan/kumpulan sebelah.\n2. Semakan dilakukan bersama guru berdasarkan Kriteria Kejayaan (AfL).",
+        "Aktiviti 2 (Learning Walk & Gallery Walk)\n1. Wakil kumpulan membentangkan hasil kerja ringkas.\n2. Kumpulan lain menjalankan Learning Walk untuk menilai dan memberi komen membina (Two Stars and a Wish).",
+        "Aktiviti 2 (Think-Pair-Share & AfL)\n1. Murid berfikir secara individu, berbincang secara berpasangan dan berkongsi jawapan bersama kelas.\n2. Guru membuat pentaksiran lisan serta-merta (AfL) untuk mengukuhkan pemahaman."
       ],
       penutup: [
         "Guru memberikan penghargaan dan ganjaran stiker (reward sticker) kepada murid/kumpulan yang menunjukkan kerjasama terbaik dan merumuskan isi pelajaran.",
@@ -484,19 +262,9 @@ Murid dibahagikan kepada kumpulan mengikut aras:
       ]
     };
 
-    const PERIODS = [
-      "12:30-1:10", "1:10-1:40", "1:40-2:10", "2:10-2:40", "2:40-3:10",
-      "3:10-3:50", "3:50-4:20", "4:20-4:50", "4:50-5:20", "5:20-6:20"
-    ];
+    const PERIODS = ["12:30-1:10","1:10-1:40","1:40-2:10","2:10-2:40","2:40-3:10","3:10-3:50","3:50-4:20","4:20-4:50","4:50-5:20","5:20-6:20"];
     const DAYS = ["AHAD", "ISNIN", "SELASA", "RABU", "KHAMIS"];
-
-    const DEFAULT_GILIRAN = {
-      "1 ALFA": "1→2→3",
-      "1 BETA": "1→2→3",
-      "1 GAMMA": "2→3→1",
-      "1 DELTA": "3→1→2"
-    };
-
+    const DEFAULT_GILIRAN = { "1 ALFA": "1→2→3", "1 BETA": "1→2→3", "1 GAMMA": "2→3→1", "1 DELTA": "3→1→2" };
     const DEFAULT_SCHEDULE = {
       "AHAD":   ["", "TnD 1 ALFA", "", "TnD 1 BETA", "", "", "ASK 2 ALFA", "", "", ""],
       "ISNIN":  ["", "TnD 1 GAMMA", "", "TnD 1 DELTA", "", "", "ASK 2 KAA", "", "", "TnD 1 ALFA"],
@@ -505,16 +273,14 @@ Murid dibahagikan kepada kumpulan mengikut aras:
       "KHAMIS": ["", "", "", "", "", "TnD 1 GAMMA", "", "", "", "TnD 1 DELTA"]
     };
 
-    let state = JSON.parse(localStorage.getItem("erph_smkbsp_2027_v4")) || {
+    let state = JSON.parse(localStorage.getItem("erph_smkbsp_2027_v5")) || {
       activeWeek: 9,
       giliran: DEFAULT_GILIRAN,
       schedule: DEFAULT_SCHEDULE,
       entries: {}
     };
 
-    function pickRandom(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
     function showToast(msg) {
       const box = document.getElementById("toastBox");
@@ -526,26 +292,15 @@ Murid dibahagikan kepada kumpulan mengikut aras:
     function switchTab(tabId) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
       document.getElementById(tabId).classList.remove("hidden");
-
       document.querySelectorAll(".tab-btn").forEach(b => {
         b.classList.remove("border-smk-gold", "text-smk-gold", "bg-slate-800/60");
         b.classList.add("border-transparent", "text-slate-300");
       });
       const activeBtn = document.getElementById("btn-" + tabId);
-      if (activeBtn) {
-        activeBtn.classList.add("border-smk-gold", "text-smk-gold", "bg-slate-800/60");
-        activeBtn.classList.remove("border-transparent", "text-slate-300");
-      }
-
-      document.querySelectorAll(".mtab-btn").forEach(b => {
-        b.classList.remove("text-smk-gold");
-        b.classList.add("text-slate-400");
-      });
+      if (activeBtn) { activeBtn.classList.add("border-smk-gold", "text-smk-gold", "bg-slate-800/60"); activeBtn.classList.remove("border-transparent", "text-slate-300"); }
+      document.querySelectorAll(".mtab-btn").forEach(b => { b.classList.remove("text-smk-gold"); b.classList.add("text-slate-400"); });
       const activeMBtn = document.getElementById("mbtn-" + tabId);
-      if (activeMBtn) {
-        activeMBtn.classList.add("text-smk-gold");
-        activeMBtn.classList.remove("text-slate-400");
-      }
+      if (activeMBtn) { activeMBtn.classList.add("text-smk-gold"); activeMBtn.classList.remove("text-slate-400"); }
     }
 
     function createEntryFromSlot(day, timeRange, slotText, week) {
@@ -555,7 +310,6 @@ Murid dibahagikan kepada kumpulan mengikut aras:
       const tingkatan = isASK ? "2" : "1";
       const [masaMula, masaTamat] = timeRange.split("-");
       const sd = SUBJEK_DATA[subjek];
-
       return {
         guru: "JASNIAZIRA BINTI SAIDIN",
         tarikh: "",
@@ -599,9 +353,7 @@ Murid dibahagikan kepada kumpulan mengikut aras:
       const list = [];
       DAYS.forEach(day => {
         (state.schedule[day] || []).forEach((val, idx) => {
-          if (val && val.trim() !== "") {
-            list.push(createEntryFromSlot(day, PERIODS[idx], val.trim(), w));
-          }
+          if (val && val.trim() !== "") list.push(createEntryFromSlot(day, PERIODS[idx], val.trim(), w));
         });
       });
       state.entries[w] = list;
@@ -624,12 +376,8 @@ Murid dibahagikan kepada kumpulan mengikut aras:
 
     function changeWeek(w) {
       state.activeWeek = Number(w);
-      if (!state.entries[state.activeWeek] || state.entries[state.activeWeek].length === 0) {
-        generateWeekFromSchedule();
-      } else {
-        saveData(false);
-        renderRPH();
-      }
+      if (!state.entries[state.activeWeek] || state.entries[state.activeWeek].length === 0) generateWeekFromSchedule();
+      else { saveData(false); renderRPH(); }
     }
 
     function addRPHCard() {
@@ -660,8 +408,7 @@ Murid dibahagikan kepada kumpulan mengikut aras:
     function toggleAspirasi(idx, aspId) {
       const arr = state.entries[state.activeWeek][idx].aspirasi || [];
       const pos = arr.indexOf(aspId);
-      if (pos >= 0) arr.splice(pos, 1);
-      else arr.push(aspId);
+      if (pos >= 0) arr.splice(pos, 1); else arr.push(aspId);
       state.entries[state.activeWeek][idx].aspirasi = arr;
       saveData(false);
     }
@@ -678,21 +425,11 @@ Murid dibahagikan kepada kumpulan mengikut aras:
       const projekName = { "1": "Projek 1.0: Penyiasat Muda", "2": "Projek 2.0: Promo Saji", "3": "Projek 3.0: Adiwira Digital" };
       body.innerHTML = Object.keys(state.giliran).map(kelas => {
         const order = state.giliran[kelas].split("→");
-        return `<tr>
-          <td class="px-4 py-3 font-bold">${kelas}</td>
-          <td class="px-4 py-3">
-            <select onchange="state.giliran['${kelas}']=this.value; saveData(false); renderGiliran();" class="rph-edit">
-              <option value="1→2→3" ${state.giliran[kelas]==="1→2→3"?"selected":""}>Kump 1 (1→2→3)</option>
-              <option value="2→3→1" ${state.giliran[kelas]==="2→3→1"?"selected":""}>Kump 2 (2→3→1)</option>
-              <option value="3→1→2" ${state.giliran[kelas]==="3→1→2"?"selected":""}>Kump 3 (3→1→2)</option>
-            </select>
-          </td>
-          <td class="px-4 py-3 text-xs">${projekName[order[0]]}</td>
-          <td class="px-4 py-3 text-xs">${projekName[order[1]]}</td>
-          <td class="px-4 py-3 text-xs">${projekName[order[2]]}</td>
-        </tr>`;
+        return `<tr><td class="px-4 py-3 font-bold">${kelas}</td><td class="px-4 py-3"><select onchange="state.giliran['${kelas}']=this.value; saveData(false); renderGiliran();" class="rph-edit"><option value="1→2→3" ${state.giliran[kelas]==="1→2→3"?"selected":""}>Kump 1 (1→2→3)</option><option value="2→3→1" ${state.giliran[kelas]==="2→3→1"?"selected":""}>Kump 2 (2→3→1)</option><option value="3→1→2" ${state.giliran[kelas]==="3→1→2"?"selected":""}>Kump 3 (3→1→2)</option></select></td><td class="px-4 py-3 text-xs">${projekName[order[0]]}</td><td class="px-4 py-3 text-xs">${projekName[order[1]]}</td><td class="px-4 py-3 text-xs">${projekName[order[2]]}</td></tr>`;
       }).join("");
-    }function renderSchedule() {
+    }
+
+    function renderSchedule() {
       const tbl = document.getElementById("scheduleTable");
       let html = `<thead><tr class="bg-slate-800 text-white"><th class="asc-sticky-col bg-slate-900 py-2 px-2 text-xs">HARI</th>${PERIODS.map((p,i) => `<th class="py-1.5 px-1 text-[10px]"><div class="font-bold">${i+1}</div><div class="text-slate-300">${p}</div></th>`).join("")}</tr></thead><tbody>`;
       DAYS.forEach(day => {
@@ -711,11 +448,7 @@ Murid dibahagikan kepada kumpulan mengikut aras:
     function editSlot(day, idx) {
       const cur = state.schedule[day][idx] || "";
       const next = prompt(`Sunting jadual ${day} (${PERIODS[idx]})\nContoh: TnD 1 ALFA atau ASK 2 KAA (kosongkan untuk padam):`, cur);
-      if (next !== null) {
-        state.schedule[day][idx] = next.trim();
-        saveData(false);
-        renderSchedule();
-      }
+      if (next !== null) { state.schedule[day][idx] = next.trim(); saveData(false); renderSchedule(); }
     }
 
     function previewScheduleImage(e) {
@@ -733,12 +466,9 @@ Murid dibahagikan kepada kumpulan mengikut aras:
       const container = document.getElementById("rphContainer");
       const list = state.entries[state.activeWeek] || [];
       if (list.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
-          Tiada RPH bagi Minggu ${state.activeWeek}. Klik <strong>Jana Semula Dari Jadual</strong> atau <strong>+ Tambah RPH</strong>.
-        </div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">Tiada RPH bagi Minggu ${state.activeWeek}. Klik <strong>Jana Semula Dari Jadual</strong> atau <strong>+ Tambah RPH</strong>.</div>`;
         return;
       }
-
       container.innerHTML = list.map((item, idx) => {
         const sd = SUBJEK_DATA[item.subjek] || SUBJEK_DATA["Teknologi dan Digital (TnD)"];
         const topikOpts = sd.topik.map(t => `<option value="${t}" ${item.topik === t ? "selected" : ""}>${t}</option>`).join("");
@@ -746,131 +476,45 @@ Murid dibahagikan kepada kumpulan mengikut aras:
         const nilaiOpts = NILAI_MURNI_LIST.map(n => `<option value="${n}" ${item.nilaiMurni === n ? "selected" : ""}>${n}</option>`).join("");
         const bbmOpts = BBM_LIST.map(b => `<option value="${b}" ${item.bbm === b ? "selected" : ""}>${b}</option>`).join("");
         const pentaksiranOpts = PENTAKSIRAN_LIST.map(p => `<option value="${p}" ${item.pentaksiran === p ? "selected" : ""}>${p}</option>`).join("");
+        const aspirasiHTML = ASPIRASI_LIST.map(a => `<label class="aspirasi-item"><input type="checkbox" ${((item.aspirasi || []).includes(a.id)) ? "checked" : ""} onchange="toggleAspirasi(${idx}, '${a.id}')" /><span>${a.label}</span></label>`).join("");
 
-        const aspirasiHTML = ASPIRASI_LIST.map(a => `
-          <label class="aspirasi-item">
-            <input type="checkbox" ${((item.aspirasi || []).includes(a.id)) ? "checked" : ""} onchange="toggleAspirasi(${idx}, '${a.id}')" />
-            <span>${a.label}</span>
-          </label>
-        `).join("");
-
-        return `
-        <article class="rph-card bg-white rounded-xl shadow-sm border border-slate-300 p-4 sm:p-6">
+        return `<article class="rph-card bg-white rounded-xl shadow-sm border border-slate-300 p-4 sm:p-6">
           <div class="relative text-center border-b-2 border-slate-900 pb-3 mb-3">
             <div class="no-print absolute top-0 right-0 flex gap-1.5">
-              <button onclick="randomizeActivity(${idx})" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-900 text-[11px] font-bold">
-                🔀 Jana Aktiviti
-              </button>
-              <button onclick="deleteRPH(${idx})" class="px-2.5 py-1 rounded bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold">
-                Padam
-              </button>
+              <button onclick="randomizeActivity(${idx})" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-900 text-[11px] font-bold">🔀 Jana Aktiviti</button>
+              <button onclick="deleteRPH(${idx})" class="px-2.5 py-1 rounded bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold">Padam</button>
             </div>
             <img src="LOGO WHITE.png" alt="Logo SMK Bandar Saujana Putra" class="h-16 w-auto mx-auto mb-1" onerror="this.style.display='none'" />
             <div class="text-sm sm:text-base font-extrabold tracking-wide text-slate-900">SEKOLAH MENENGAH KEBANGSAAN BANDAR SAUJANA PUTRA</div>
             <div class="text-xs sm:text-sm font-bold text-slate-700">RANCANGAN PELAJARAN HARIAN 2027</div>
           </div>
-
           <table class="rph-table">
-            <tr>
-              <td class="rph-label w-[22%]">NAMA GURU</td>
-              <td colspan="3"><input type="text" class="rph-edit" value="${item.guru}" oninput="updateField(${idx}, 'guru', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="rph-label">TARIKH</td>
-              <td class="w-[28%]"><input type="date" class="rph-edit" value="${item.tarikh}" onchange="updateField(${idx}, 'tarikh', this.value)" /></td>
-              <td class="rph-label w-[22%]">HARI</td>
-              <td class="w-[28%]"><input type="text" class="rph-edit" value="${item.hari}" oninput="updateField(${idx}, 'hari', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="rph-label">MINGGU</td>
-              <td><input type="text" class="rph-edit" value="${item.minggu}" oninput="updateField(${idx}, 'minggu', this.value)" /></td>
-              <td class="rph-label">NAMA KELAS</td>
-              <td><input type="text" class="rph-edit" value="${item.kelas}" oninput="updateField(${idx}, 'kelas', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="rph-label">SUBJEK</td>
-              <td>
-                <select class="rph-edit" onchange="updateField(${idx}, 'subjek', this.value)">
-                  <option value="Teknologi dan Digital (TnD)" ${item.subjek === "Teknologi dan Digital (TnD)" ? "selected" : ""}>Teknologi dan Digital (TnD)</option>
-                  <option value="Asas Sains Komputer (ASK)" ${item.subjek === "Asas Sains Komputer (ASK)" ? "selected" : ""}>Asas Sains Komputer (ASK)</option>
-                </select>
-              </td>
-              <td class="rph-label">TINGKATAN</td>
-              <td><input type="text" class="rph-edit" value="${item.tingkatan}" oninput="updateField(${idx}, 'tingkatan', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="rph-label">MASA MULA</td>
-              <td><input type="text" class="rph-edit" value="${item.masaMula}" oninput="updateField(${idx}, 'masaMula', this.value)" /></td>
-              <td class="rph-label">MASA TAMAT</td>
-              <td><input type="text" class="rph-edit" value="${item.masaTamat}" oninput="updateField(${idx}, 'masaTamat', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="rph-label">KEHADIRAN</td>
-              <td colspan="3"><input type="text" class="rph-edit" placeholder="Contoh: 32 / 35" value="${item.kehadiran}" oninput="updateField(${idx}, 'kehadiran', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="rph-label">TEMA / BIDANG / TERAS</td>
-              <td colspan="3"><input type="text" class="rph-edit" value="${item.tema}" oninput="updateField(${idx}, 'tema', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="rph-label">TAJUK / TOPIK</td>
-              <td colspan="3"><select class="rph-edit" onchange="updateField(${idx}, 'topik', this.value)">${topikOpts}</select></td>
-            </tr>
-            <tr>
-              <td class="rph-label">KOD STANDARD PEMBELAJARAN</td>
-              <td colspan="3"><select class="rph-edit" onchange="updateField(${idx}, 'sp', this.value)">${spOpts}</select></td>
-            </tr>
-            <tr>
-              <td class="rph-label">NILAI MURNI</td>
-              <td colspan="3"><select class="rph-edit" onchange="updateField(${idx}, 'nilaiMurni', this.value)">${nilaiOpts}</select></td>
-            </tr>
-            <tr>
-              <td class="rph-label">ASPIRASI MURID</td>
-              <td colspan="3"><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 py-1">${aspirasiHTML}</div></td>
-            </tr>
-            <tr>
-              <td class="rph-label">OBJEKTIF</td>
-              <td colspan="3"><textarea rows="3" class="rph-edit" oninput="updateField(${idx}, 'objektif', this.value)">${item.objektif}</textarea></td>
-            </tr>
-            <tr>
-              <td class="rph-label">INDUKSI</td>
-              <td colspan="3"><textarea rows="2" class="rph-edit" oninput="updateField(${idx}, 'induksi', this.value)">${item.induksi}</textarea></td>
-            </tr>
-            <tr>
-              <td class="rph-label">AKTIVITI / ISI</td>
-              <td colspan="3"><textarea rows="7" class="rph-edit" oninput="updateField(${idx}, 'aktivitiIsi', this.value)">${item.aktivitiIsi}</textarea></td>
-            </tr>
-            <tr>
-              <td class="rph-label">PENUTUP</td>
-              <td colspan="3"><textarea rows="2" class="rph-edit" oninput="updateField(${idx}, 'penutup', this.value)">${item.penutup}</textarea></td>
-            </tr>
-            <tr>
-              <td class="rph-label">BBM</td>
-              <td><select class="rph-edit" onchange="updateField(${idx}, 'bbm', this.value)">${bbmOpts}</select></td>
-              <td class="rph-label">KAEDAH PENTAKSIRAN BILIK DARJAH</td>
-              <td><select class="rph-edit" onchange="updateField(${idx}, 'pentaksiran', this.value)">${pentaksiranOpts}</select></td>
-            </tr>
-            <tr>
-              <td class="rph-label">REFLEKSI</td>
-              <td colspan="3"><textarea rows="2" class="rph-edit" oninput="updateField(${idx}, 'refleksi', this.value)">${item.refleksi}</textarea></td>
-            </tr>
-            <tr>
-              <td class="rph-label">DISAHKAN OLEH</td>
-              <td><input type="text" class="rph-edit" value="${item.disahkanOleh}" oninput="updateField(${idx}, 'disahkanOleh', this.value)" /></td>
-              <td class="rph-label">CATATAN PENTADBIR</td>
-              <td><input type="text" class="rph-edit" value="${item.catatanPentadbir}" oninput="updateField(${idx}, 'catatanPentadbir', this.value)" /></td>
-            </tr>
-            <tr>
-              <td class="rph-label">TANDATANGAN PENTADBIR</td>
-              <td colspan="3" style="height:36px;"></td>
-            </tr>
+            <tr><td class="rph-label w-[22%]">NAMA GURU</td><td colspan="3"><input type="text" class="rph-edit" value="${item.guru}" oninput="updateField(${idx}, 'guru', this.value)" /></td></tr>
+            <tr><td class="rph-label">TARIKH</td><td class="w-[28%]"><input type="date" class="rph-edit" value="${item.tarikh}" onchange="updateField(${idx}, 'tarikh', this.value)" /></td><td class="rph-label w-[22%]">HARI</td><td class="w-[28%]"><input type="text" class="rph-edit" value="${item.hari}" oninput="updateField(${idx}, 'hari', this.value)" /></td></tr>
+            <tr><td class="rph-label">MINGGU</td><td><input type="text" class="rph-edit" value="${item.minggu}" oninput="updateField(${idx}, 'minggu', this.value)" /></td><td class="rph-label">NAMA KELAS</td><td><input type="text" class="rph-edit" value="${item.kelas}" oninput="updateField(${idx}, 'kelas', this.value)" /></td></tr>
+            <tr><td class="rph-label">SUBJEK</td><td><select class="rph-edit" onchange="updateField(${idx}, 'subjek', this.value)"><option value="Teknologi dan Digital (TnD)" ${item.subjek === "Teknologi dan Digital (TnD)" ? "selected" : ""}>Teknologi dan Digital (TnD)</option><option value="Asas Sains Komputer (ASK)" ${item.subjek === "Asas Sains Komputer (ASK)" ? "selected" : ""}>Asas Sains Komputer (ASK)</option></select></td><td class="rph-label">TINGKATAN</td><td><input type="text" class="rph-edit" value="${item.tingkatan}" oninput="updateField(${idx}, 'tingkatan', this.value)" /></td></tr>
+            <tr><td class="rph-label">MASA MULA</td><td><input type="text" class="rph-edit" value="${item.masaMula}" oninput="updateField(${idx}, 'masaMula', this.value)" /></td><td class="rph-label">MASA TAMAT</td><td><input type="text" class="rph-edit" value="${item.masaTamat}" oninput="updateField(${idx}, 'masaTamat', this.value)" /></td></tr>
+            <tr><td class="rph-label">KEHADIRAN</td><td colspan="3"><input type="text" class="rph-edit" placeholder="Contoh: 32 / 35" value="${item.kehadiran}" oninput="updateField(${idx}, 'kehadiran', this.value)" /></td></tr>
+            <tr><td class="rph-label">TEMA / BIDANG / TERAS</td><td colspan="3"><input type="text" class="rph-edit" value="${item.tema}" oninput="updateField(${idx}, 'tema', this.value)" /></td></tr>
+            <tr><td class="rph-label">TAJUK / TOPIK</td><td colspan="3"><select class="rph-edit" onchange="updateField(${idx}, 'topik', this.value)">${topikOpts}</select></td></tr>
+            <tr><td class="rph-label">KOD STANDARD PEMBELAJARAN</td><td colspan="3"><select class="rph-edit" onchange="updateField(${idx}, 'sp', this.value)">${spOpts}</select></td></tr>
+            <tr><td class="rph-label">NILAI MURNI</td><td colspan="3"><select class="rph-edit" onchange="updateField(${idx}, 'nilaiMurni', this.value)">${nilaiOpts}</select></td></tr>
+            <tr><td class="rph-label">ASPIRASI MURID</td><td colspan="3"><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 py-1">${aspirasiHTML}</div></td></tr>
+            <tr><td class="rph-label">OBJEKTIF</td><td colspan="3"><textarea rows="3" class="rph-edit" oninput="updateField(${idx}, 'objektif', this.value)">${item.objektif}</textarea></td></tr>
+            <tr><td class="rph-label">INDUKSI</td><td colspan="3"><textarea rows="2" class="rph-edit" oninput="updateField(${idx}, 'induksi', this.value)">${item.induksi}</textarea></td></tr>
+            <tr><td class="rph-label">AKTIVITI / ISI</td><td colspan="3"><textarea rows="7" class="rph-edit" oninput="updateField(${idx}, 'aktivitiIsi', this.value)">${item.aktivitiIsi}</textarea></td></tr>
+            <tr><td class="rph-label">PENUTUP</td><td colspan="3"><textarea rows="2" class="rph-edit" oninput="updateField(${idx}, 'penutup', this.value)">${item.penutup}</textarea></td></tr>
+            <tr><td class="rph-label">BBM</td><td><select class="rph-edit" onchange="updateField(${idx}, 'bbm', this.value)">${bbmOpts}</select></td><td class="rph-label">KAEDAH PENTAKSIRAN BILIK DARJAH</td><td><select class="rph-edit" onchange="updateField(${idx}, 'pentaksiran', this.value)">${pentaksiranOpts}</select></td></tr>
+            <tr><td class="rph-label">REFLEKSI</td><td colspan="3"><textarea rows="2" class="rph-edit" oninput="updateField(${idx}, 'refleksi', this.value)">${item.refleksi}</textarea></td></tr>
+            <tr><td class="rph-label">DISAHKAN OLEH</td><td><input type="text" class="rph-edit" value="${item.disahkanOleh}" oninput="updateField(${idx}, 'disahkanOleh', this.value)" /></td><td class="rph-label">CATATAN PENTADBIR</td><td><input type="text" class="rph-edit" value="${item.catatanPentadbir}" oninput="updateField(${idx}, 'catatanPentadbir', this.value)" /></td></tr>
+            <tr><td class="rph-label">TANDATANGAN PENTADBIR</td><td colspan="3" style="height:36px;"></td></tr>
           </table>
         </article>`;
       }).join("");
     }
 
-    function saveData(showAlert) {
-      localStorage.setItem("erph_smkbsp_2027_v4", JSON.stringify(state));
+      function saveData(showAlert) {
+      localStorage.setItem("erph_smkbsp_2027_v5", JSON.stringify(state));
       if (showAlert) showToast("Semua data eRPH & jadual berjaya disimpan!");
     }
 
@@ -886,3 +530,4 @@ Murid dibahagikan kepada kumpulan mengikut aras:
   </script>
 </body>
 </html>
+
